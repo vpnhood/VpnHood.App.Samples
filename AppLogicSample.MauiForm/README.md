@@ -1,4 +1,4 @@
-# AppLibSample.MauiForm
+# AppLogicSample.MauiForm
 
 The whole VpnHood app, its logic without its UI, under a MAUI page of your own: `VpnHood.AppHosting.Maui` runs the
 app in the same process, and the page talks to it through the app's API, the calls every VpnHood UI makes. The app

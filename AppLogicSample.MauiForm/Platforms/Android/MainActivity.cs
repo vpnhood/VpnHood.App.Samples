@@ -8,7 +8,7 @@ using VpnHood.AppHosting.Maui;
 using VpnHood.Net.Toolkit.Graphics;
 
 // ReSharper disable once CheckNamespace
-namespace VpnHood.App.AppLibSample.MauiForm;
+namespace VpnHood.App.AppLogicSample.MauiForm;
 
 [Activity(
     Theme = "@style/Maui.SplashTheme",

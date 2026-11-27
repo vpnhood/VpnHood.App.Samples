@@ -4,7 +4,7 @@
 // and more about our project templates, see: http://aka.ms/winui-project-info.
 
 // ReSharper disable once CheckNamespace
-namespace VpnHood.App.AppLibSample.MauiForm.WinUI;
+namespace VpnHood.App.AppLogicSample.MauiForm.WinUI;
 
 /// <summary>
 /// Provides application-specific behavior to supplement the default Application class.

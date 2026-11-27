@@ -1,6 +1,6 @@
 ﻿using UIKit;
 
-namespace VpnHood.App.AppLibSample.MauiForm;
+namespace VpnHood.App.AppLogicSample.MauiForm;
 
 public class Program
 {

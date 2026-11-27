@@ -1,4 +1,4 @@
-﻿namespace VpnHood.App.AppLibSample.MauiForm;
+﻿namespace VpnHood.App.AppLogicSample.MauiForm;
 
 public partial class AppShell
 {

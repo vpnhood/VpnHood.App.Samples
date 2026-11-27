@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
-		<Description>Simple VpnHood! Client Sample usage for AndroidForm by AppLib</Description>
+		<Description>Simple VpnHood! Client Sample usage for AndroidForm by the VPN engine</Description>
 		<ApplicationTitle>VpnHood! CoreSample AndroidForm</ApplicationTitle>
 		<RootNamespace>VpnHood.App.CoreSample.AndroidForm</RootNamespace>
 		<ApplicationId>com.vpnhood.coresample.AndroidForm</ApplicationId>

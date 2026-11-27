@@ -4,7 +4,7 @@ using VpnHood.AppHosting.Maui;
 using VpnHood.Net.Toolkit.Net;
 using VpnHood.Net.Toolkit.Utils;
 
-namespace VpnHood.App.AppLibSample.MauiForm;
+namespace VpnHood.App.AppLogicSample.MauiForm;
 
 // ReSharper disable once RedundantExtendsListEntry
 public partial class MainPage : ContentPage

@@ -5,7 +5,7 @@ server, and you browse through it until you press Ctrl+C. No app around it: no U
 
 **Who it is for:** you put the VPN into a Windows program or service of your own, or want to see the engine with the
 least code around it: an adapter, a client, a connect. For an app with screens, see
-[CoreSample.MauiForm](../CoreSample.MauiForm) or [AppLibSample.MauiForm](../AppLibSample.MauiForm).
+[CoreSample.MauiForm](../CoreSample.MauiForm) or [AppLogicSample.MauiForm](../AppLogicSample.MauiForm).
 
 ## What you need
 

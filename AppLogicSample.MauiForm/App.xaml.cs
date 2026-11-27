@@ -1,4 +1,4 @@
-﻿namespace VpnHood.App.AppLibSample.MauiForm;
+﻿namespace VpnHood.App.AppLogicSample.MauiForm;
 
 public partial class App
 {
@@ -14,7 +14,7 @@ public partial class App
         {
             Width = 400,
             Height = 700,
-            Title = "VpnHood! AppLib Sample"
+            Title = "VpnHood! AppLogic Sample"
         };
         return window;
     }

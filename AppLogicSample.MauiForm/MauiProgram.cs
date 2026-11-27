@@ -6,7 +6,7 @@ using VpnHood.Core.Client.Abstractions;
 using VpnHood.Core.Client.VpnServices.Host.WindowsTun;
 #endif
 
-namespace VpnHood.App.AppLibSample.MauiForm;
+namespace VpnHood.App.AppLogicSample.MauiForm;
 
 // ReSharper disable StringLiteralTypo
 public static class MauiProgram
@@ -17,14 +17,14 @@ public static class MauiProgram
     {
         return new AppInitParams
         {
-            AppId = "com.vpnhood.applibsample.mauiform",
-            AppName = "VpnHood! AppLib Sample",
+            AppId = "com.vpnhood.applogicsample.mauiform",
+            AppName = "VpnHood! AppLogic Sample",
             AppVersion = typeof(MauiProgram).Assembly.GetName().Version ??
                          throw new InvalidOperationException("The sample's assembly has no version."),
-            StorageFolderName = "VpnHoodAppLibSample",
+            StorageFolderName = "VpnHoodAppLogicSample",
             AppOptionsFactory = context => new AppOptions(context, IsDebugMode)
             {
-                PackageTitle = "VpnHoodAppLibSample",
+                PackageTitle = "VpnHoodAppLogicSample",
                 CompanyName = "VpnHood",
                 // the logo and the consent summary in a UI store; this sample's own pages read neither
                 LogoAssetPath = "images/logo.png",

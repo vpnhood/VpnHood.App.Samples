@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="VpnHood.App.AppLibSample.MauiForm.MainPage"
+             x:Class="VpnHood.App.AppLogicSample.MauiForm.MainPage"
              Shell.NavBarIsVisible="False">
 
     <ScrollView>
@@ -14,7 +14,7 @@
                 Aspect="AspectFit"/>
 
             <Label
-                Text="VpnHood! Maui Sample (AppLib)"
+                Text="VpnHood! Maui Sample (AppLogic)"
                 Style="{StaticResource Headline}"
                 SemanticProperties.HeadingLevel="Level2"/>
 

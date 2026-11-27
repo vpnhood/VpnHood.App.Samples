@@ -1,6 +1,6 @@
 <resources>
 
-  <!-- A white page with no title bar, and system bars in the page's colour with dark icons, as AppLibSample.MauiForm
+  <!-- A white page with no title bar, and system bars in the page's colour with dark icons, as AppLogicSample.MauiForm
        has. From Android 15 the bars are clear over the page, which keeps out from under them (MainActivity). -->
   <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
     <item name="android:colorBackground">@android:color/white</item>

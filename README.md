@@ -8,7 +8,7 @@ what it needs, how to run it and which file to read first.
 <p>
 <img src="CoreSample.AndroidForm/screenshot.png" width="150" alt="CoreSample.AndroidForm, connected to the test server">
 <img src="CoreSample.MauiForm/screenshot.png" width="150" alt="CoreSample.MauiForm, connected to the test server">
-<img src="AppLibSample.MauiForm/screenshot.png" width="150" alt="AppLibSample.MauiForm, connected to the test server">
+<img src="AppLogicSample.MauiForm/screenshot.png" width="150" alt="AppLogicSample.MauiForm, connected to the test server">
 </p>
 
 ## Which one to read
@@ -18,7 +18,7 @@ what it needs, how to run it and which file to read first.
 | Put the VPN into a Windows program or service of your own, with no UI | [CoreSample.WinConsole](CoreSample.WinConsole) |
 | Add the VPN to an Android app of your own, without MAUI | [CoreSample.AndroidForm](CoreSample.AndroidForm) |
 | Add the VPN to a MAUI app, on Android and Windows | [CoreSample.MauiForm](CoreSample.MauiForm) |
-| Have a complete VPN app under screens of your own | [AppLibSample.MauiForm](AppLibSample.MauiForm) |
+| Have a complete VPN app under screens of your own | [AppLogicSample.MauiForm](AppLogicSample.MauiForm) |
 | Run a VPN server from a .NET program of your own | [CoreSample.Server](CoreSample.Server) |
 | Have the whole app, VpnHood's own screens too | Not a sample: start from [VpnHood.App.Template](https://github.com/vpnhood/VpnHood.App.Template) |
 
@@ -39,7 +39,7 @@ access keys and reconnecting. The guide: [Use the VPN engine in your own app](ht
 The app is ready, with reconnection, access keys, split tunneling and notifications, and only its screens are yours.
 The guide: [Your own screens over the app's logic](https://developer.vpnhood.com/articles/use-the-app-logic.html).
 
-- **[AppLibSample.MauiForm](AppLibSample.MauiForm):** a MAUI page of its own over the app
+- **[AppLogicSample.MauiForm](AppLogicSample.MauiForm):** a MAUI page of its own over the app
   (`VpnHood.AppHosting.Maui`), which talks to it through the app's API, the calls every VpnHood UI makes.
 
 ## A server of your own

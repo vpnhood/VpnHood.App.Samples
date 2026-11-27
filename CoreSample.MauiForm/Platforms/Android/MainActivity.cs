@@ -18,7 +18,7 @@ public class MainActivity : MauiActivityEvent
         // required for granting access in VpnServiceManager.Start
         App.UiContext = new AndroidUiContext(this);
 
-        // white system bars with dark icons, over the white page, as AppLibSample.MauiForm has; from Android 15
+        // white system bars with dark icons, over the white page, as AppLogicSample.MauiForm has; from Android 15
         // they are clear over the page already
         if (OperatingSystem.IsAndroidVersionAtLeast(30))
         {

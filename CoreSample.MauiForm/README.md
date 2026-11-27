@@ -31,5 +31,5 @@ Connect on Android brings its connection request: OK lets the app make a VPN.
 - [MainPage.xaml.cs](MainPage.xaml.cs): Connect and Disconnect, and the state on the page.
 
 A whole VPN app needs much more: reconnection, keys, notifications, ads, billing. For that, see
-[AppLibSample.MauiForm](../AppLibSample.MauiForm), or start from
+[AppLogicSample.MauiForm](../AppLogicSample.MauiForm), or start from
 [VpnHood.App.Template](https://github.com/vpnhood/VpnHood.App.Template).

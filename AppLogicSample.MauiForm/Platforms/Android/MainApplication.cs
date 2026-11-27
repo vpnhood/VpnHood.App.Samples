@@ -2,7 +2,7 @@
 using Android.Runtime;
 
 // ReSharper disable once CheckNamespace
-namespace VpnHood.App.AppLibSample.MauiForm;
+namespace VpnHood.App.AppLogicSample.MauiForm;
 
 [Application]
 public class MainApplication(IntPtr handle, JniHandleOwnership ownership)

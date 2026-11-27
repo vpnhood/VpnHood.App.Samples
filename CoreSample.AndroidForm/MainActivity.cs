@@ -55,7 +55,7 @@ public class MainActivity : ActivityEvent
         var note = new TextView(this);
         note.SetPadding(note.PaddingLeft, note.PaddingTop + 30, note.PaddingRight, note.PaddingBottom);
         note.SetTextColor(Color.Blue);
-        note.Text = "This sample demonstrates how to connect to a VpnHoodServer using the VpnHoodClient (core). However, developing a fully functional VPN application involves much more, including handling UI commands, accounting, billing, advertising, notifications, managing keys, handling reconnections, handling exceptions, acquiring permissions, leveraging OS features such as Tile, Always ON, among other considerations. Consider using VpnHood.AppLib, which provides a comprehensive set of extended functionalities.";
+        note.Text = "This sample demonstrates how to connect to a VpnHoodServer using the VpnHoodClient (core). However, developing a fully functional VPN application involves much more, including handling UI commands, accounting, billing, advertising, notifications, managing keys, handling reconnections, handling exceptions, acquiring permissions, leveraging OS features such as Tile, Always ON, among other considerations. Consider using VpnHood.AppLogic, which provides a comprehensive set of extended functionalities.";
         mainView.AddView(note);
 
         note = new TextView(this);

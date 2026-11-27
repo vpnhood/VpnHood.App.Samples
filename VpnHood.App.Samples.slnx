@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="AppLibSample.MauiForm/AppLibSample.MauiForm.csproj">
+  <Project Path="AppLogicSample.MauiForm/AppLogicSample.MauiForm.csproj">
     <Deploy />
   </Project>
   <Project Path="CoreSample.AndroidForm/CoreSample.AndroidForm.csproj">
