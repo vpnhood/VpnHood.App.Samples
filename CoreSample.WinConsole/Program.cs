@@ -13,11 +13,10 @@ internal class Program
         Console.WriteLine("Hello VpnClient!");
 
         // the network adapter the tunnel's packets go through; it needs administrator rights
-        var winVpnAdapter = new WinTunVpnAdapter(new WinVpnAdapterSettings
+        var winVpnAdapter = new WinTunVpnAdapter(new WinTunVpnAdapterSettings
         {
             AdapterName = "VpnHoodSample",
-            Blocking = true,
-            AutoDisposePackets = true
+            Blocking = true
         });
 
         var clientOptions = new ClientOptions
@@ -25,10 +24,11 @@ internal class Program
             AdapterName = "VpnHoodSample",
             // a clientId should be generated for each client
             ClientId = Guid.Parse("7BD6C156-EEA3-43D5-90AF-B118FE47ED0A").ToString(),
-            AccessKey = ClientOptions.SampleAccessKey // This is for test purpose only and can not be used in production
+            AccessKey = ClientOptions.TestAccessKey // This is for test purpose only and can not be used in production
         };
+        // no QUIC here, so the tunnel goes over TCP: VpnHood.Net.Quic.MsQuic's MsQuicClientFactory in place of null adds it
         var vpnHoodClient = new VpnHoodClient(
-            winVpnAdapter, new SystemSocketFactory(),
+            winVpnAdapter, new ClientSocketFactory(new SystemSocketFactory(), quicClientFactory: null),
             netFilter: null,
             proxyConnector: null,
             tracker: null,

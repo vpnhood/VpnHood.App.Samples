@@ -40,7 +40,7 @@ The app is ready, with reconnection, access keys, split tunneling and notificati
 The guide: [Your own screens over the app's logic](https://developer.vpnhood.com/articles/use-the-app-logic.html).
 
 - **[AppLibSample.MauiForm](AppLibSample.MauiForm):** a MAUI page of its own over the app
-  (`VpnHood.AppUi.Hosting.Maui`), which talks to it through the app's API, the calls every VpnHood UI makes.
+  (`VpnHood.AppHosting.Maui`), which talks to it through the app's API, the calls every VpnHood UI makes.
 
 ## A server of your own
 

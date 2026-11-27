@@ -84,16 +84,14 @@ internal class Program
     private static async Task<IVpnAdapter> StartTunAdapter(CancellationToken cancellationToken)
     {
         IVpnAdapter adapter = OperatingSystem.IsWindows()
-            ? new WinTunVpnAdapter(new WinVpnAdapterSettings {
+            ? new WinTunVpnAdapter(new WinTunVpnAdapterSettings {
                 AdapterName = "VpnHoodSample",
                 Blocking = false,
-                AutoDisposePackets = true,
                 AutoMetric = false // the server routes nothing of its own through the adapter
             })
             : new LinuxTunVpnAdapter(new LinuxVpnAdapterSettings {
                 AdapterName = "VpnHoodSample",
-                Blocking = false,
-                AutoDisposePackets = true
+                Blocking = false
             });
 
         // the server's own virtual networks, which the server hands its clients' addresses from

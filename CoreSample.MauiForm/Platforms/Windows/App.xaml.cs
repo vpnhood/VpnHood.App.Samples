@@ -3,7 +3,7 @@
 
 // ReSharper disable once CheckNamespace
 
-using VpnHood.Core.Client.Devices.WindowsTun;
+using VpnHood.Core.Client.VpnServices.Host.WindowsTun;
 
 // ReSharper disable once CheckNamespace
 namespace VpnHood.App.CoreSample.MauiForm.WinUI;
@@ -25,7 +25,8 @@ public partial class App : MauiWinUIApplication
     protected override MauiApp CreateMauiApp()
     {
         var storageFolder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "VpnHood.App.CoreSample.MauiForm");
-        var device =  new WindowsDevice(storageFolder, isDebugMode: true);
+        // nothing starts the VPN service on Windows, so it runs in this process too
+        var device = new WindowsInProcessDevice(storageFolder, isDebugMode: true);
         return MauiProgram.CreateMauiApp(device);
     }
 

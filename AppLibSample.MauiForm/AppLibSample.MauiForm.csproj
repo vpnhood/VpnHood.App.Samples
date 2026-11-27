@@ -26,10 +26,6 @@
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
 		<ApplicationVersion>1</ApplicationVersion>
 
-		<!-- Named here, though MAUI finds this file itself: MAUI does so after VpnHood.AppLib.App.Android looks for
-		     a head's own manifest, and that package then writes its shared one over this file. -->
-		<AndroidManifest>Platforms\Android\AndroidManifest.xml</AndroidManifest>
-
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">11.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">13.1</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
@@ -71,9 +67,15 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
-		<PackageReference Include="VpnHood.AppUi.Hosting.Maui" Version="$(VhPackageVersion)" />
+		<PackageReference Include="VpnHood.AppHosting.Maui" Version="$(VhPackageVersion)" />
+		<!-- The VPN service: on Android the APK carries it and Android starts it; on Windows the head's
+		     device runs it in this process (WindowsInProcessDevice). -->
+		<PackageReference Include="VpnHood.Core.Client.VpnServices.Host.Android" Version="$(VhPackageVersion)"
+			Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'" />
+		<PackageReference Include="VpnHood.Core.Client.VpnServices.Host.WindowsTun" Version="$(VhPackageVersion)"
+			Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'" />
 	</ItemGroup>
 
 </Project>

@@ -37,7 +37,7 @@ Press Ctrl+C to stop.
 ## Read first
 
 [Program.cs](Program.cs), all of it: the adapter (`WinTunVpnAdapter`), the client's options with the test server's
-access key (`ClientOptions.SampleAccessKey`), and `VpnHoodClient.Connect`.
+access key (`ClientOptions.TestAccessKey`), and `VpnHoodClient.Connect`.
 
 The test server ends each session after a few minutes. Your own app connects with an access key of
 your own server.

@@ -41,6 +41,8 @@
 	<ItemGroup>
 		<PackageReference Include="VpnHood.Core.Client.VpnServices.Manager" Version="$(VhPackageVersion)" />
 		<PackageReference Include="VpnHood.Core.Client.Devices.Android" Version="$(VhPackageVersion)" />
+		<!-- the VPN service, which the APK carries and Android starts -->
+		<PackageReference Include="VpnHood.Core.Client.VpnServices.Host.Android" Version="$(VhPackageVersion)" />
 	</ItemGroup>
 
 </Project>

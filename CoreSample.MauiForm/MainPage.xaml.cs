@@ -1,5 +1,4 @@
 ﻿using VpnHood.Core.Client.Abstractions;
-using VpnHood.Core.Client.Devices.Abstractions.UiContexts;
 using VpnHood.Core.Client.VpnServices.Abstractions;
 using VpnHood.Core.Client.VpnServices.Manager;
 using VpnHood.Net.Toolkit.Net;
@@ -44,13 +43,13 @@ public partial class MainPage : ContentPage
             ErrorLabel.Text = string.Empty;
 
             // Connect; the activity asks for the VPN permission where Android needs it
-            await VpnServiceManager.Start(AppUiContext.Context, new VpnServiceOptions
+            await VpnServiceManager.Start(App.UiContext, new VpnServiceOptions
             {
                 ClientOptions = new ClientOptions
                 {
                     AdapterName = "VpnHoodSample",
                     ClientId = Guid.Parse("7BD6C156-EEA3-43D5-90AF-B118FE47ED0B").ToString(),
-                    AccessKey = ClientOptions.SampleAccessKey // This is for test purpose only and can not be used in production
+                    AccessKey = ClientOptions.TestAccessKey // This is for test purpose only and can not be used in production
                 }
             }, CancellationToken.None);
         }
@@ -82,9 +81,8 @@ public partial class MainPage : ContentPage
             _lastClientState = clientState;
             await Task.Delay(1000, cancellationToken);
 
-            using var cancellationTokenSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            cancellationTokenSource.CancelAfter(TimeSpan.FromSeconds(5));
-            var ipAddresses = await IPAddressUtil.GetPublicIpAddresses(cancellationTokenSource.Token);
+            // each lookup service gets 5 seconds, so this ends by itself
+            var ipAddresses = await IPAddressUtil.GetPublicIpAddresses(cancellationToken);
             MainThread.BeginInvokeOnMainThread(() =>
             {
                 IpLabel.Text = string.Join(" , ", ipAddresses.Select(x => x.ToString()));

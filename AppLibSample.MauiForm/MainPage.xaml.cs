@@ -1,6 +1,6 @@
-﻿using VpnHood.AppLib.Api;
-using VpnHood.AppLib.Api.App;
-using VpnHood.AppUi.Hosting.Maui;
+﻿using VpnHood.AppLogic.Api;
+using VpnHood.AppLogic.Api.App;
+using VpnHood.AppHosting.Maui;
 using VpnHood.Net.Toolkit.Net;
 using VpnHood.Net.Toolkit.Utils;
 
@@ -76,9 +76,8 @@ public partial class MainPage : ContentPage
             _lastAppConnectionState = appConnectionState;
             await Task.Delay(1000, cancellationToken);
 
-            using var cancellationTokenSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            cancellationTokenSource.CancelAfter(TimeSpan.FromSeconds(5));
-            var ipAddresses = await IPAddressUtil.GetPublicIpAddresses(cancellationTokenSource.Token);
+            // each lookup service gets 5 seconds, so this ends by itself
+            var ipAddresses = await IPAddressUtil.GetPublicIpAddresses(cancellationToken);
             MainThread.BeginInvokeOnMainThread(() =>
             {
                 IpLabel.Text = string.Join(" , ", ipAddresses.Select(x => x.ToString()));

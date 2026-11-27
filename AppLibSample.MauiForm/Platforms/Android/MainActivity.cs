@@ -2,9 +2,9 @@
 using Android.OS;
 using Android.Service.QuickSettings;
 using Android.Views;
-using VpnHood.AppLib.App.Android.Activities;
-using VpnHood.AppLib.App.Android.Constants;
-using VpnHood.AppUi.Hosting.Maui;
+using VpnHood.AppLogic.App.Android.Activities;
+using VpnHood.AppLogic.App.Android.Constants;
+using VpnHood.AppHosting.Maui;
 using VpnHood.Net.Toolkit.Graphics;
 
 // ReSharper disable once CheckNamespace

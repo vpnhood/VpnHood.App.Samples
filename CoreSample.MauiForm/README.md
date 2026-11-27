@@ -26,7 +26,8 @@ Connect on Android brings its connection request: OK lets the app make a VPN.
 - [MauiProgram.cs](MauiProgram.cs): the `VpnServiceManager` over the platform's device.
 - [Platforms/Android/MainApplication.cs](Platforms/Android/MainApplication.cs) and
   [Platforms/Windows/App.xaml.cs](Platforms/Windows/App.xaml.cs): the device each platform gives it, `AndroidDevice`
-  or `WindowsDevice`.
+  or `WindowsInProcessDevice`. Android starts the VPN service itself, from the APK; on Windows nothing does, so it
+  runs in the app's own process.
 - [MainPage.xaml.cs](MainPage.xaml.cs): Connect and Disconnect, and the state on the page.
 
 A whole VPN app needs much more: reconnection, keys, notifications, ads, billing. For that, see

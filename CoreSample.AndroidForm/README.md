@@ -27,9 +27,10 @@ The first Connect brings Android's connection request: OK lets the app make a VP
 ## Read first
 
 [MainActivity.cs](MainActivity.cs): `ConnectTask` starts the service with the client's options (`VpnServiceOptions`,
-with the test server's access key, `ClientOptions.SampleAccessKey`), `UpdateUi` follows
-`VpnServiceManager.StateChanged`, and `OnResume` hands the activity to the engine (`AppUiContext.Context`), so it can ask
-for the VPN permission.
+with the test server's access key, `ClientOptions.TestAccessKey`), `UpdateUi` follows
+`VpnServiceManager.StateChanged`, and the start hands the activity to the engine (`AndroidUiContext`), so it can ask
+for the VPN permission. The VPN service itself comes with `VpnHood.Core.Client.VpnServices.Host.Android`, which the APK
+carries and Android starts.
 
 A whole VPN app needs much more: reconnection, keys, notifications, ads, billing. For that, see
 [AppLibSample.MauiForm](../AppLibSample.MauiForm), or start from

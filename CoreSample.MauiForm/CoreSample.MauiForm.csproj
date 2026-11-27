@@ -63,17 +63,20 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
 		<PackageReference Include="VpnHood.Core.Client.VpnServices.Manager" Version="$(VhPackageVersion)" />
 	</ItemGroup>
 
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
 		<PackageReference Include="VpnHood.Core.Client.Devices.Android" Version="$(VhPackageVersion)" />
+		<!-- the VPN service, which the APK carries and Android starts -->
+		<PackageReference Include="VpnHood.Core.Client.VpnServices.Host.Android" Version="$(VhPackageVersion)" />
 	</ItemGroup>
 
+	<!-- the VPN service, which runs in this process on Windows (WindowsInProcessDevice), and the device with it -->
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'Windows'">
-		<PackageReference Include="VpnHood.Core.Client.Devices.WindowsTun" Version="$(VhPackageVersion)" />
+		<PackageReference Include="VpnHood.Core.Client.VpnServices.Host.WindowsTun" Version="$(VhPackageVersion)" />
 	</ItemGroup>
 
 </Project>

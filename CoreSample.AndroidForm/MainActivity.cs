@@ -1,6 +1,5 @@
 ﻿using Android.Graphics;
 using VpnHood.Core.Client.Abstractions;
-using VpnHood.Core.Client.Devices.Abstractions.UiContexts;
 using VpnHood.Core.Client.Devices.Android;
 using VpnHood.Core.Client.Devices.Android.ActivityEvents;
 using VpnHood.Core.Client.VpnServices.Abstractions;
@@ -96,13 +95,13 @@ public class MainActivity : ActivityEvent
             }
 
             // start vpn; this activity asks for the VPN permission if Android needs it
-            await VpnServiceManager.Start(AppUiContext.Context, new VpnServiceOptions
+            await VpnServiceManager.Start(new AndroidUiContext(this), new VpnServiceOptions
             {
                 ClientOptions = new ClientOptions
                 {
                     AdapterName = "VpnHoodSample",
                     ClientId = Guid.Parse("7BD6C156-EEA3-43D5-90AF-B118FE47ED0B").ToString(),
-                    AccessKey = ClientOptions.SampleAccessKey // This is for test purpose only and can not be used in production
+                    AccessKey = ClientOptions.TestAccessKey // This is for test purpose only and can not be used in production
                 }
             }, CancellationToken.None);
 
@@ -141,26 +140,13 @@ public class MainActivity : ActivityEvent
             _lastClientState = clientState;
             await Task.Delay(1000, cancellationToken);
 
-            using var cancellationTokenSource = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            cancellationTokenSource.CancelAfter(TimeSpan.FromSeconds(5));
-            var ipAddresses = await IPAddressUtil.GetPublicIpAddresses(cancellationTokenSource.Token);
+            // each lookup service gets 5 seconds, so this ends by itself
+            var ipAddresses = await IPAddressUtil.GetPublicIpAddresses(cancellationToken);
             RunOnUiThread(() =>
             {
                 _ipTextView.Text = " ( " + string.Join(" , ", ipAddresses.Select(x => x.ToString())) + " )";
                 _ipTextView.SetTextColor(clientState is ClientState.Connected ? Color.DarkGreen : Color.DarkRed);
             });
         }
-    }
-
-    protected override void OnResume()
-    {
-        AppUiContext.Context = new AndroidUiContext(this);
-        base.OnResume();
-    }
-
-    protected override void OnPause()
-    {
-        AppUiContext.Context = null;
-        base.OnPause();
     }
 }

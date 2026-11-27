@@ -3,7 +3,6 @@ using Android.OS;
 using Android.Service.QuickSettings;
 using Android.Views;
 using VpnHood.Core.Client.Devices.Android;
-using VpnHood.Core.Client.Devices.Abstractions.UiContexts;
 
 namespace VpnHood.App.CoreSample.MauiForm;
 
@@ -17,7 +16,7 @@ public class MainActivity : MauiActivityEvent
         base.OnCreate(savedInstanceState);
 
         // required for granting access in VpnServiceManager.Start
-        AppUiContext.Context = new AndroidUiContext(this);
+        App.UiContext = new AndroidUiContext(this);
 
         // white system bars with dark icons, over the white page, as AppLibSample.MauiForm has; from Android 15
         // they are clear over the page already
@@ -36,7 +35,7 @@ public class MainActivity : MauiActivityEvent
 
     protected override void OnDestroy()
     {
-        AppUiContext.Context = null;
+        App.UiContext = null;
         base.OnDestroy();
     }
 }

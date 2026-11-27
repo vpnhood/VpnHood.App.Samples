@@ -1,6 +1,6 @@
 # AppLibSample.MauiForm
 
-The whole VpnHood app, its logic without its UI, under a MAUI page of your own: `VpnHood.AppUi.Hosting.Maui` runs the
+The whole VpnHood app, its logic without its UI, under a MAUI page of your own: `VpnHood.AppHosting.Maui` runs the
 app in the same process, and the page talks to it through the app's API, the calls every VpnHood UI makes. The app
 brings what a VPN app needs beyond the engine: reconnection, access keys, split tunneling, notifications, and ads and
 billing when you set them up.
@@ -24,7 +24,8 @@ Connect on Android asks to show notifications, then brings Android's connection 
 ## Read first
 
 - [MauiProgram.cs](MauiProgram.cs): `CreateInitParams`, who the app is and its options, with the test server's access
-  key (`ClientOptions.SampleAccessKey`), which `VpnHoodAppMaui.Init` starts.
+  key (`ClientOptions.TestAccessKey`), which `VpnHoodAppMaui.Init` starts. On Windows it hands over the device
+  (`WindowsInProcessDevice`), as nothing there starts the VPN service: it runs in the app's own process.
 - [MainPage.xaml.cs](MainPage.xaml.cs): the page reads the app's state through `VpnHoodAppMaui.Instance.Api` once a
   second, and connects and disconnects through it.
 

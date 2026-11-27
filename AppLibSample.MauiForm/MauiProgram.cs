@@ -1,7 +1,10 @@
 ﻿using Microsoft.Extensions.Logging;
-using VpnHood.AppLib.App;
-using VpnHood.AppUi.Hosting.Maui;
+using VpnHood.AppLogic.App;
+using VpnHood.AppHosting.Maui;
 using VpnHood.Core.Client.Abstractions;
+#if WINDOWS
+using VpnHood.Core.Client.VpnServices.Host.WindowsTun;
+#endif
 
 namespace VpnHood.App.AppLibSample.MauiForm;
 
@@ -26,7 +29,7 @@ public static class MauiProgram
                 // the logo and the consent summary in a UI store; this sample's own pages read neither
                 LogoAssetPath = "images/logo.png",
                 PrivacyConsentAssetName = "privacy-consent",
-                AccessKeys = [ClientOptions.SampleAccessKey], // This is for test purpose only and can not be used in production
+                AccessKeys = [ClientOptions.TestAccessKey], // This is for test purpose only and can not be used in production
                 EventWatcherInterval = TimeSpan.FromSeconds(1)
             }
         };
@@ -44,7 +47,13 @@ public static class MauiProgram
             });
 
         // init VpnHood maui app
-        VpnHoodAppMaui.Init(CreateInitParams());
+        var initParams = CreateInitParams();
+#if WINDOWS
+        // Android starts the VPN service itself; on Windows nothing does, so the tunnel runs in this process too
+        VpnHoodAppMaui.Init(initParams, new WindowsInProcessDevice(initParams.ResolveStoragePath(), IsDebugMode));
+#else
+        VpnHoodAppMaui.Init(initParams);
+#endif
 
         if (IsDebugMode)
             builder.Logging.AddDebug();
