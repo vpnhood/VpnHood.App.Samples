@@ -24,6 +24,8 @@ public static class MauiProgram
             StorageFolderName = "VpnHoodAppLogicSample",
             AppOptionsFactory = context => new AppOptions(context, IsDebugMode)
             {
+                // one ID on every platform, so it is its own base
+                AppIdBase = context.AppId,
                 PackageTitle = "VpnHoodAppLogicSample",
                 CompanyName = "VpnHood",
                 // the logo and the consent summary in a UI store; this sample's own pages read neither

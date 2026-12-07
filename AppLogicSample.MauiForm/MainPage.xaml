@@ -28,12 +28,12 @@
             <HorizontalStackLayout HorizontalOptions="Center">
                 <Label VerticalTextAlignment="Center"
                     Text="Connection State:"
-                    FontSize="Small"
+                    FontSize="14"
                     Margin="5"/>
                 <Label VerticalTextAlignment="Center"
                     x:Name="StatusLabel"
                     Text=""
-                    FontSize="Small"
+                    FontSize="14"
                     TextColor="LightGreen"/>
             </HorizontalStackLayout>
 
@@ -41,7 +41,7 @@
                 <Label HorizontalTextAlignment="Center"
                        x:Name="IpLabel"
                        Text=""
-                       FontSize="Small"
+                       FontSize="14"
                        TextColor="LightGreen"/>
             </HorizontalStackLayout>
 

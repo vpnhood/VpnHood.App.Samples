@@ -58,19 +58,22 @@ internal class Program
         Console.WriteLine("Access key, for a client to connect with:");
         Console.WriteLine(accessManager.GetToken(accessToken).ToAccessKey());
 
-        // with --tun, the platform's TUN adapter; disposed after the server, which uses it until then
-        using var vpnAdapter = useTun ? await StartTunAdapter(stopSource.Token) : null;
+        // with --tun, the platform's TUN adapter; disposed after the server, which uses it until then, its close awaiting
+        // the adapter's stop
+        await using var vpnAdapter = useTun ? await StartTunAdapter(stopSource.Token) : null;
 
         // the server, which disposes the access manager with itself
         await using var server = new VpnHoodServer(accessManager, new ServerOptions {
             StoragePath = dataFolder,
             VpnAdapter = vpnAdapter
         });
-        await server.Start(stopSource.Token);
-        Console.WriteLine($"The server is listening on port {publicEndPoint.Port}" +
-                          (vpnAdapter != null ? ", with a TUN adapter." : ".") + " Press Ctrl+C to stop.");
 
+        // Start throws at a Ctrl+C during it, as the wait does at one after; the server's disposal stops it either way
         try {
+            await server.Start(stopSource.Token);
+            Console.WriteLine($"The server is listening on port {publicEndPoint.Port}" +
+                              (vpnAdapter != null ? ", with a TUN adapter." : ".") + " Press Ctrl+C to stop.");
+
             await Task.Delay(Timeout.Infinite, stopSource.Token);
         }
         catch (OperationCanceledException) {

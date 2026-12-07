@@ -22,9 +22,6 @@ namespace VpnHood.App.AppLogicSample.MauiForm;
 [IntentFilter([TileService.ActionQsTilePreferences])]
 public class MainActivity : VpnHoodMauiMainActivity
 {
-    private const int DarkBarIcons =
-        (int)(WindowInsetsControllerAppearance.LightStatusBars | WindowInsetsControllerAppearance.LightNavigationBars);
-
     protected override void OnCreate(Bundle? savedInstanceState)
     {
         base.OnCreate(savedInstanceState);
@@ -32,7 +29,12 @@ public class MainActivity : VpnHoodMauiMainActivity
         // dark bar icons over this sample's light page: the app's window, behind the bars from
         // Android 11, gives them light ones, for VpnHood's own dark UIs
         if (OperatingSystem.IsAndroidVersionAtLeast(30))
-            Window?.InsetsController?.SetSystemBarsAppearance(DarkBarIcons, DarkBarIcons);
+        {
+            const int darkBarIcons =
+                (int)(WindowInsetsControllerAppearance.LightStatusBars | WindowInsetsControllerAppearance.LightNavigationBars);
+
+            Window?.InsetsController?.SetSystemBarsAppearance(darkBarIcons, darkBarIcons);
+        }
     }
 
     protected override AndroidAppMainActivityHandler CreateMainActivityHandler()

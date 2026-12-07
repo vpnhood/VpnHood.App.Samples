@@ -27,7 +27,7 @@ public partial class MainPage : ContentPage
         });
     }
 
-    private void OnConnectClicked(object sender, EventArgs e)
+    private void OnConnectClicked(object? sender, EventArgs e)
     {
         _ = ConnectTask();
     }

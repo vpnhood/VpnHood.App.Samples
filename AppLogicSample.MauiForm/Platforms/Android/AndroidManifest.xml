@@ -1,8 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-	<!-- The Android the app is written for: the build compiles against the TFM's API (.NET 11 builds
-	     only against 37), and the target stays at 36 until 37's behaviour changes are checked. -->
-	<uses-sdk android:targetSdkVersion="36" />
+	<!-- The Android the app is written for, the API the build compiles against (the TFM's). On 37 the app
+	     reaches the local network only once the person allows Nearby devices (ACCESS_LOCAL_NETWORK, which
+	     VpnHood asks for where it is needed). -->
+	<uses-sdk android:targetSdkVersion="37" />
 	<application android:networkSecurityConfig="@xml/network_security_config">
 	</application>
 </manifest>

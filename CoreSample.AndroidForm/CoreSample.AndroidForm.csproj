@@ -12,12 +12,6 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<IsTrimmable>False</IsTrimmable>
-		<Optimize>False</Optimize>
-		<PublishTrimmed>False</PublishTrimmed>
-	</PropertyGroup>
-
-	<PropertyGroup>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<IncludeSymbols>True</IncludeSymbols>
