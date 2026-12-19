@@ -67,8 +67,8 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.20" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />
 		<PackageReference Include="VpnHood.AppHosting.Maui" Version="$(VhPackageVersion)" />
 		<!-- The VPN service: on Android the APK carries it and Android starts it; on Windows the head's
 		     device runs it in this process (WindowsInProcessDevice). -->
